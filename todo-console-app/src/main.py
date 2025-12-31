@@ -13,7 +13,7 @@ from task_manager import (
 from ui import (
     display_menu, get_menu_choice, display_tasks,
     get_task_input, get_task_id, confirm_action,
-    display_error, display_success
+    display_error, display_success, display_info, display_welcome, typewriter_print
 )
 
 
@@ -54,11 +54,13 @@ def handle_update_task() -> None:
             display_error("Task not found. Please enter a valid ID.")
             return
 
-        print(f"Current title: {task['title']}")
-        print(f"Current description: {task['description']}")
+        display_info(f"Current title: {task['title']}")
+        display_info(f"Current description: {task['description']}")
 
-        new_title = input("Enter new title (press Enter to keep current): ").strip()
-        new_description = input("Enter new description (press Enter to keep current): ").strip()
+        typewriter_print("Enter new title (press Enter to keep current):", "bold cyan", 0.03)
+        new_title = input().strip()
+        typewriter_print("Enter new description (press Enter to keep current):", "bold cyan", 0.03)
+        new_description = input().strip()
 
         # Use None if user pressed Enter without typing anything
         title_update = new_title if new_title else None
@@ -121,7 +123,7 @@ def handle_delete_task() -> None:
             else:
                 display_error("Task not found. Please enter a valid ID.")
         else:
-            print("Deletion cancelled.")
+            display_info("Deletion cancelled.")
     except Exception as e:
         display_error(f"Failed to delete task: {str(e)}")
 
@@ -130,7 +132,7 @@ def main() -> None:
     """
     Main application loop.
     """
-    print("Welcome to the Todo Console App!")
+    display_welcome()
 
     while True:
         try:
@@ -148,20 +150,22 @@ def main() -> None:
             elif choice == 5:
                 handle_delete_task()
             elif choice == 6:
-                print("Goodbye!")
+                typewriter_print("Thank you for using my Todo Console App!", "bold cyan", 0.03)
                 sys.exit(0)
             else:
                 display_error("Invalid option. Please choose 1-6.")
 
             # Pause to let user see the result before showing menu again
-            input("\nPress Enter to continue...")
+            typewriter_print("Press Enter to continue...", "bold cyan", 0.03)
+            input()
 
         except KeyboardInterrupt:
-            print("\n\nGoodbye!")
+            typewriter_print("\n\nThank you for using my Todo Console App!", "bold cyan", 0.03)
             sys.exit(0)
         except Exception as e:
             display_error(f"An unexpected error occurred: {str(e)}")
-            input("\nPress Enter to continue...")
+            typewriter_print("Press Enter to continue...", "bold cyan", 0.03)
+            input()
 
 
 if __name__ == "__main__":
